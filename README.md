@@ -52,7 +52,7 @@ The application uses multiple AI agents and a human approval process to improve 
 Clone the repository:
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/bhanushreeaids24-stack/study-material-quiz-generator.git
 cd "Study Material and Quiz"
 ```
 
