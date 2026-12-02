@@ -1,0 +1,326 @@
+{
+  "name": "My workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "study-quiz",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.2,
+      "position": [
+        0,
+        0
+      ],
+      "id": "223cf217-72c8-4bce-8c5b-2f5cb1f29be0",
+      "name": "Webhook",
+      "webhookId": "5824a1f6-9661-430a-b5a1-9593f6ae5b46"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "6eac8832-84a4-4d00-ad6f-f5a89c01892f",
+              "leftValue": "={{ $json.body.teacher_decision }}",
+              "rightValue": "Approved",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        224,
+        0
+      ],
+      "id": "285a4ff8-44d4-44b0-bc54-90acea46db8d",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "dataTableId": {
+          "__rl": true,
+          "value": "3TZBYuPo5dOSC4cV",
+          "mode": "list",
+          "cachedResultName": "Study_Quiz_Records",
+          "cachedResultUrl": "/projects/bbq3FvxuRXbrf3Kc/datatables/3TZBYuPo5dOSC4cV"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "needs_human_review": false,
+            "teacher_decision": "={{ $json.body.teacher_decision }}",
+            "Source": "={{ $json.body.source }}",
+            "quiz": "={{ $json.body.quiz }}",
+            "accuracy_review": "={{ $json.body.accuracy_review }}",
+            "review_reason": "={{ $json.body.review_reason }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "teacher_decision",
+              "displayName": "teacher_decision",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Source",
+              "displayName": "Source",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "quiz",
+              "displayName": "quiz",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "accuracy_review",
+              "displayName": "accuracy_review",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "needs_human_review",
+              "displayName": "needs_human_review",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "boolean",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "review_reason",
+              "displayName": "review_reason",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        448,
+        -96
+      ],
+      "id": "a434ec54-1aa0-4b2e-86a5-2144efd6bded",
+      "name": "Insert row"
+    },
+    {
+      "parameters": {
+        "dataTableId": {
+          "__rl": true,
+          "value": "3TZBYuPo5dOSC4cV",
+          "mode": "list",
+          "cachedResultName": "Study_Quiz_Records",
+          "cachedResultUrl": "/projects/bbq3FvxuRXbrf3Kc/datatables/3TZBYuPo5dOSC4cV"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "needs_human_review": "={{ $json.body.needs_human_review }}",
+            "teacher_decision": "={{ $json.body.teacher_decision }}",
+            "Source": "={{ $json.body.source }}",
+            "quiz": "={{ $json.body.quiz }}",
+            "accuracy_review": "={{ $json.body.accuracy_review }}",
+            "review_reason": "={{ $json.body.review_reason }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "teacher_decision",
+              "displayName": "teacher_decision",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Source",
+              "displayName": "Source",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "quiz",
+              "displayName": "quiz",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "accuracy_review",
+              "displayName": "accuracy_review",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "needs_human_review",
+              "displayName": "needs_human_review",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "boolean",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "review_reason",
+              "displayName": "review_reason",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        448,
+        96
+      ],
+      "id": "d128fa6f-bdc9-4bc9-89bb-ad89ffc33d43",
+      "name": "Insert row1"
+    },
+    {
+      "parameters": {
+        "sendTo": "bhanushreem03@gmail.com",
+        "subject": "Approved Study Quiz",
+        "message": "=<h2>Your Study Quiz is Approved!</h2>  <p>Source: {{ $json.source }}</p>  <h3>Generated Quiz</h3> <pre>{{ $json.quiz }}</pre>  <h3>Accuracy Review</h3> <pre>{{ $json.accuracy_review }}</pre>",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        672,
+        -96
+      ],
+      "id": "79e7af52-6789-4c61-b704-2368c6a4ec5a",
+      "name": "Send a message",
+      "webhookId": "129639c2-d72a-4dbf-a01e-07785322edef",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "PmeurUAkaVdSh0e2",
+          "name": "Gmail account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Insert row",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Insert row1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Insert row": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": true
+  },
+  "versionId": "00db780a-438e-4501-b7ac-8b33ba842f00",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "7abb04c961a45ae8d9f658b9542e675402f42b80c0eb87bdc76dc6497dcaf139"
+  },
+  "nodeGroups": [],
+  "id": "xi9lTI5SuaRM77Xf",
+  "tags": []
+}

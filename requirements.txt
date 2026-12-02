@@ -1,0 +1,11 @@
+
+streamlit
+pypdf
+python-dotenv
+google-genai
+chromadb
+sentence-transformers
+crewai[google-genai]
+langgraph
+a2a-sdk[http-server]
+requests
