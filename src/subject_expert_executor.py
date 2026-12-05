@@ -1,5 +1,6 @@
 
 import os
+import asyncio
 from dotenv import load_dotenv
 from google import genai
 
@@ -44,10 +45,11 @@ class SubjectExpertExecutor(AgentExecutor):
 
         await updater.update_status(
             state=TaskState.TASK_STATE_WORKING,
-            message=new_text_message("Subject Expert is analyzing the study material...")
+            message=new_text_message(
+                "Subject Expert is analyzing the study material..."
+            )
         )
 
-        # Read the complete message sent by the A2A client
         received_content = get_message_text(context.message)
 
         prompt = f"""
@@ -69,12 +71,17 @@ Your responsibilities:
 Now provide the answer.
 """
 
-        response = self.client.models.generate_content(
-            model="gemini-3.5-flash-lite",
-            contents=prompt
-        )
+        try:
+            response = await asyncio.to_thread(
+                self.client.models.generate_content,
+                model="gemini-3.5-flash-lite",
+                contents=prompt
+            )
 
-        answer = response.text or "No answer was generated."
+            answer = response.text or "No answer was generated."
+
+        except Exception as error:
+            answer = f"Subject Expert error: {str(error)}"
 
         await updater.add_artifact(
             parts=[
@@ -87,7 +94,9 @@ Now provide the answer.
 
         await updater.update_status(
             state=TaskState.TASK_STATE_COMPLETED,
-            message=new_text_message("Subject Expert completed the analysis.")
+            message=new_text_message(
+                "Subject Expert completed the analysis."
+            )
         )
 
     async def cancel(self, context, event_queue):

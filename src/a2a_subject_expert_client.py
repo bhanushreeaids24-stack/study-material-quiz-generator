@@ -3,14 +3,20 @@ import asyncio
 import ast
 import re
 
-from a2a.client import ClientConfig, ClientFactory
+from a2a.client import (
+    ClientConfig,
+    ClientFactory,
+    ClientCallContext
+)
 from a2a.helpers import new_text_message
 from a2a.types import Role, SendMessageRequest
 
 
 async def ask_subject_expert_async(study_material, question):
 
-    factory = ClientFactory(ClientConfig(streaming=True))
+    factory = ClientFactory(
+        ClientConfig(streaming=True)
+    )
 
     client = await factory.create_from_url(
         "http://127.0.0.1:9999"
@@ -29,13 +35,19 @@ async def ask_subject_expert_async(study_material, question):
         role=Role.ROLE_USER
     )
 
-    request = SendMessageRequest(message=message)
+    request = SendMessageRequest(
+        message=message
+    )
 
     responses = []
 
     try:
-        async for response in client.send_message(request):
+        async for response in client.send_message(
+            request,
+            context=ClientCallContext(timeout=300)
+        ):
             responses.append(str(response))
+
     finally:
         await client.close()
 
@@ -48,12 +60,18 @@ async def ask_subject_expert_async(study_material, question):
             )
 
             if match:
-                return ast.literal_eval(match.group(1))
+                return ast.literal_eval(
+                    match.group(1)
+                )
 
     return "Subject Expert did not return an answer."
 
 
 def ask_subject_expert(study_material, question):
+
     return asyncio.run(
-        ask_subject_expert_async(study_material, question)
+        ask_subject_expert_async(
+            study_material,
+            question
+        )
     )
